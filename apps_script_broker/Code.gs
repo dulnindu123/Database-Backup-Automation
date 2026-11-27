@@ -8,7 +8,7 @@
 
 // Destinations Supported:
 
-// A. Customer-Specific Operational Sheet (e.g., "FMI Backup Sheet")
+// A. Customer-Specific Operational Sheet (e.g., "Acme Corp Backup Sheet")
 
 //    - Tab: [DB Backups] (Date & Time, Backup File Name, Size, Drive Link, Status)
 
@@ -20,7 +20,7 @@
 
 // B. Master "Application report" Sheet (70+ Tabs — One per Customer)
 
-//    - Tabs: [AdelaideGlass], [B&D], [BartonGlass - FMI], [Viridian (Bay Glass)], etc.
+//    - Tabs: [Acme Corp], [Globex Industries], [Initech Systems], etc.
 
 //    - Records every manual/automatic execution of Backups, Cleanup, and Performance.
 
@@ -28,7 +28,7 @@
 
 // C. Customer Google Drive Folders
 
-//    - Dedicated folders created for each customer (e.g., "AdelaideGlass", "Viridian (Bay Glass)")
+//    - Dedicated folders created for each customer (e.g., "Acme Corp", "Globex Industries")
 
 // =============================================================================
 
@@ -36,9 +36,9 @@
 
 // Master Broker & Application Report Google Sheet ID:
 
-// https://docs.google.com/spreadsheets/d/12xEfxLTOw8D4K8Qi_kj0RWPl12hID6x5HZpvU_AsTLE/edit
+// https://docs.google.com/spreadsheets/d/YOUR_MASTER_SPREADSHEET_ID/edit
 
-const SPREADSHEET_ID = "1mm7yJVr1yUddJiAhm65_3n9l9oWPyyPpCs0tHfFcnSg";
+const SPREADSHEET_ID = "YOUR_MASTER_SPREADSHEET_ID";
 
 
 
@@ -52,144 +52,24 @@ const APPLICATION_REPORT_ID = "";
 
 // Master Google Drive Root Folder ID:
 
-// https://drive.google.com/drive/folders/16-ifHQQPv2vZ_eTVZvx8CiGilVy9dQ8r
+// https://drive.google.com/drive/folders/YOUR_ROOT_DRIVE_FOLDER_ID
 
-const ROOT_FOLDER_ID = "16-ifHQQPv2vZ_eTVZvx8CiGilVy9dQ8r";
+const ROOT_FOLDER_ID = "YOUR_ROOT_DRIVE_FOLDER_ID";
 
 
 
 // =============================================================================
 
-// 70+ CUSTOMER CANONICAL DIRECTORY (Slug -> Display Name mapping)
+// MULTI-TENANT CUSTOMER CANONICAL DIRECTORY (Example Template) (Slug -> Display Name mapping)
 
 // Matching customer_slugs.txt and Master Application Report tabs
 
 // =============================================================================
 
 const CUSTOMER_DIRECTORY = {
-
-  "adelaideglass": "AdelaideGlass",
-
-  "bnd": "B&D",
-
-  "fmi": "BartonGlass - FMI",
-
-  "viridian": "Viridian (Bay Glass)",
-
-  "chevronglass": "ChevronGlass",
-
-  "citiwest": "Citiwest",
-
-  "cobalt": "Cobalt",
-
-  "constructionglazing": "Construction Glazing",
-
-  "cutglass": "CutGlass",
-
-  "davisglass": "DavisGlass",
-
-  "dillmireglass": "DillmireGlass",
-
-  "directglass": "DirectGlass",
-
-  "geelongglass": "GeelongGlass",
-
-  "ggs": "GGS",
-
-  "glass360": "Glass360",
-
-  "glassme": "Glassme",
-
-  "glassteam": "GlassTeam",
-
-  "glassco": "GlassCo",
-
-  "glasstechact": "GlassTechAct",
-
-  "glasstechcairns": "GlassTechCairns",
-
-  "glassaustrailia": "GlassAustrailia",
-
-  "glasshousemanufacturing": "GlassHouseManufacturing",
-
-  "infinityglass": "InfinityGlass",
-
-  "knkglass": "KnKGlass",
-
-  "kiyomiglass": "KiyomiGlass",
-
-  "kwikglass": "KwikGlass",
-
-  "kristal": "Kristal",
-
-  "mercuryglass": "MercuryGlass",
-
-  "miroverreglass": "MiroverreGlass",
-
-  "msg": "MSG",
-
-  "megaglass": "MegaGlass",
-
-  "newcastleglass": "NewCastleGlass",
-
-  "ngs": "NGS",
-
-  "novatech": "Novatech",
-
-  "platinumimports": "PlatinumImports",
-
-  "precisionshower": "PrecisionShower",
-
-  "premiumoz": "PremiumOZ",
-
-  "rezglass": "REZGlass",
-
-  "rgt": "RGT",
-
-  "riou": "Riou",
-
-  "stakeglass": "StakeGlass",
-
-  "suburbanglass": "SuburbanGlass",
-
-  "superformglass": "SuperFormGlass",
-
-  "superkote": "SuperKote",
-
-  "sydneygz": "SydneyGZ",
-
-  "tpsglass": "TPSGlass",
-
-  "trendymirrors": "Trendy Mirrors",
-
-  "tuffco": "Tuffco",
-
-  "waglasskote": "WAGlassKote",
-
-  "wholesalebevel": "WholeSale Bevel",
-
-  "wetempglass": "WeTempGlass",
-
-  "blisscoglass": "BlisscoGlass",
-
-  "gatewayglass": "GatewayGlass",
-
-  "glennsglassrotorua": "GlennsGlassRotorua",
-
-  "glennswhakatane": "GlennsWhakatane",
-
-  "nulookcreations": "NulookCreations",
-
-  "nulooktepuke": "NulookTepuke",
-
-  "omegatauranga": "OmegaTauranga",
-
-  "rotoruaalumminium": "RotoruaAlumminium",
-
-  "windowwarehouse": "WindowWareHouse",
-
-  "wizardzglass": "WizardzGlass"
-
+  "acme-corp": "Acme Corp",
+  "globex": "Globex Industries",
+  "initech": "Initech Systems"
 };
 
 
@@ -831,7 +711,7 @@ function handleRequestUpload(pcData, payload) {
       logAudit(pcData.pcId, "SECURITY_BLOCKED_UNENCRYPTED", "Rejected unencrypted backup upload attempt: " + dbName);
       try {
         MailApp.sendEmail({
-          to: "dulnindu@spillabs.com",
+          to: "backup-alerts@example.com",
           subject: "[CRITICAL SECURITY ALERT] Unencrypted Backup Attempt Blocked on " + pcData.pcId,
           body: `A client machine (${pcData.pcId}, Tenant: ${pcData.customerSlug}) attempted to upload an unencrypted backup for database '${dbName}'. The upload was rejected by broker zero-trust security policy.`
         });
@@ -2059,7 +1939,7 @@ Logger.log("🎉 SUCCESS! Complete Google Drive & Sheets Infrastructure Created!
 
 // 1-CLICK ALL ENROLLMENT CODES POPULATOR
 
-// Run this function from Apps Script Editor to populate all 61 customer codes:
+// Run this function from Apps Script Editor to populate example tenant enrollment codes:
 
 // Select "populateAllEnrollmentCodes" -> Click "Run"
 
@@ -2067,7 +1947,7 @@ Logger.log("🎉 SUCCESS! Complete Google Drive & Sheets Infrastructure Created!
 
 function populateAllEnrollmentCodes() {
 
-  const TARGET_SPREADSHEET_ID = "1mm7yJVr1yUddJiAhm65_3n9l9oWPyyPpCs0tHfFcnSg";
+  const TARGET_SPREADSHEET_ID = "YOUR_MASTER_SPREADSHEET_ID";
 
   let ss = null;
 
@@ -2124,129 +2004,9 @@ function populateAllEnrollmentCodes() {
 
 
   const newRows = [
-
-    ["ENROLL_CODE", "ADELAIDEGLASS@c4e0cf28.corp", "adelaideglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "BND@f2cb1c29.corp", "bnd", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "FMI@13a98e15.corp", "fmi", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "VIRIDIAN@445996a7.corp", "viridian", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "CHEVRONGLASS@37414317.corp", "chevronglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "CITIWEST@28fffbde.corp", "citiwest", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "COBALT@f9b43273.corp", "cobalt", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "CONSTRUCTIONGLAZING@96167ad7.corp", "constructionglazing", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "CUTGLASS@713641d9.corp", "cutglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "DAVISGLASS@a699b1ad.corp", "davisglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "DILLMIREGLASS@547c97b1.corp", "dillmireglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "DIRECTGLASS@810d2866.corp", "directglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GEELONGGLASS@f071459b.corp", "geelongglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GGS@e923584d.corp", "ggs", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASS360@a77b09ee.corp", "glass360", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSME@408772ef.corp", "glassme", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSTEAM@b2a2424b.corp", "glassteam", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSCO@b4f634f9.corp", "glassco", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSTECHACT@81eabd5f.corp", "glasstechact", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSTECHCAIRNS@7526ff34.corp", "glasstechcairns", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSAUSTRAILIA@58c5ccd9.corp", "glassaustrailia", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLASSHOUSEMANUFACTURING@cb38e3fe.corp", "glasshousemanufacturing", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "INFINITYGLASS@2f887cb0.corp", "infinityglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "KNKGLASS@b6065a5d.corp", "knkglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "KIYOMIGLASS@fb9c577f.corp", "kiyomiglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "KWIKGLASS@8fca721a.corp", "kwikglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "KRISTAL@f9a416b0.corp", "kristal", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "MERCURYGLASS@5af3c745.corp", "mercuryglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "MIROVERREGLASS@0e1fc761.corp", "miroverreglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "MSG@ed0ce273.corp", "msg", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "MEGAGLASS@261608e6.corp", "megaglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "NEWCASTLEGLASS@4e2467b7.corp", "newcastleglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "NGS@3eac9ff5.corp", "ngs", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "NOVATECH@54fb0801.corp", "novatech", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "PLATINUMIMPORTS@95e8ccb0.corp", "platinumimports", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "PRECISIONSHOWER@668a22e4.corp", "precisionshower", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "PREMIUMOZ@891c9f16.corp", "premiumoz", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "REZGLASS@530aed83.corp", "rezglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "RGT@157a703f.corp", "rgt", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "RIOU@576a097b.corp", "riou", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "STAKEGLASS@e0097b4f.corp", "stakeglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "SUBURBANGLASS@fda56f9e.corp", "suburbanglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "SUPERFORMGLASS@a9980c31.corp", "superformglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "SUPERKOTE@a9189874.corp", "superkote", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "SYDNEYGZ@959ca69e.corp", "sydneygz", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "TPSGLASS@b75ce01a.corp", "tpsglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "TRENDYMIRRORS@a5d528af.corp", "trendymirrors", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "TUFFCO@8718792e.corp", "tuffco", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "WAGLASSKOTE@def86582.corp", "waglasskote", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "WHOLESALEBEVEL@b1b22b80.corp", "wholesalebevel", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "WETEMPGLASS@1b71bd29.corp", "wetempglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "BLISSCOGLASS@1733cd40.corp", "blisscoglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GATEWAYGLASS@466f2144.corp", "gatewayglass", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLENNSGLASSROTORUA@26eaae90.corp", "glennsglassrotorua", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "GLENNSWHAKATANE@5f2687f1.corp", "glennswhakatane", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "NULOOKCREATIONS@8d4c2141.corp", "nulookcreations", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "NULOOKTEPUKE@a9328b6a.corp", "nulooktepuke", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "OMEGATAURANGA@510be53c.corp", "omegatauranga", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "ROTORUAALUMMINIUM@7c17583c.corp", "rotoruaalumminium", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "WINDOWWAREHOUSE@7d84f3d9.corp", "windowwarehouse", "ACTIVE", "2026-11-01T08:55:16Z"],
-
-    ["ENROLL_CODE", "WIZARDZGLASS@8525964d.corp", "wizardzglass", "ACTIVE", "2026-11-01T08:55:16Z"]
-
+    ["ENROLL_CODE", "ACMECORP@example.corp", "acme-corp", "ACTIVE", "2026-11-01T00:00:00Z"],
+    ["ENROLL_CODE", "GLOBEX@example.corp", "globex", "ACTIVE", "2026-11-01T00:00:00Z"],
+    ["ENROLL_CODE", "INITECH@example.corp", "initech", "ACTIVE", "2026-11-01T00:00:00Z"]
   ];
 
 
@@ -2295,7 +2055,7 @@ function handleSecurityAlert(pcData, payload) {
 
   // 2. Dispatch Email Alert to security administrator
   try {
-    const recipientEmail = payload.recipient || "dulnindu@spillabs.com";
+    const recipientEmail = payload.recipient || "backup-alerts@example.com";
     const subject = "[" + alertType + "] Enterprise Database Sentinel - " + pcData.pcId;
     const body = "ENTERPRISE DATABASE CLOUD BACKUP - SENTINEL ALERT\n" +
                  "================================================================\n" +
@@ -2395,7 +2155,7 @@ function checkMissedBackups() {
       body += `\nPlease inspect host connectivity and Windows Task Scheduler status immediately.`;
 
       MailApp.sendEmail({
-        to: "dulnindu@spillabs.com",
+        to: "backup-alerts@example.com",
         subject: `[CRITICAL SLA ALERT] ${lateTenants.length} Client Servers Have Missed Backups`,
         body: body
       });

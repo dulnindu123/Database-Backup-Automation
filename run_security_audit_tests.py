@@ -141,7 +141,7 @@ class TestEnterpriseBackupSecurity(unittest.TestCase):
             "STORAGE_ALERT_SENDER_PASSWORD": "forbidden_password_123",
             "GMAIL_APP_PASSWORD": "secret_app_password",
             "WEBHOOK_URL": "https://untrusted.webhook.url/hook",
-            "STORAGE_ALERT_EMAIL_RECIPIENT": "dulnindu@spillabs.com"
+            "STORAGE_ALERT_EMAIL_RECIPIENT": "backup-alerts@example.com"
         }
         with open(cfg_path, "w", encoding="utf-8") as f:
             json.dump(dirty_data, f, indent=4)
